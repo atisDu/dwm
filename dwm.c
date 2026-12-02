@@ -857,16 +857,14 @@ drawbar(Monitor *m)
 	drw_setscheme(drw, scheme[SchemeNorm]);
 	x = drw_text(drw, x, 0, w, bh, lrpad / 2, m->ltsymbol, 0);
 
+	/* no window title: blank middle with the clock centered on the bar */
 	if ((w = m->ww - tw - stw - x) > bh) {
-		if (m->sel) {
-			drw_setscheme(drw, scheme[m == selmon ? SchemeSel : SchemeNorm]);
-			drw_text(drw, x, 0, w, bh, lrpad / 2, m->sel->name, 0);
-			if (m->sel->isfloating)
-				drw_rect(drw, x + boxs, boxs, boxw, boxw, m->sel->isfixed, 0);
-		} else {
-			drw_setscheme(drw, scheme[SchemeNorm]);
-			drw_rect(drw, x, 0, w, bh, 1, 1);
-		}
+		time_t now = time(NULL);
+		char clk[6];
+
+		drw_rect(drw, x, 0, w, bh, 1, 1);
+		if (strftime(clk, sizeof clk, "%H:%M", localtime(&now)))
+			drw_text(drw, (m->ww - TEXTW(clk)) / 2, 0, TEXTW(clk), bh, lrpad / 2, clk, 0);
 	}
 	drw_map(drw, m->barwin, 0, 0, m->ww - stw, bh);
 }

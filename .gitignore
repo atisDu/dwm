@@ -1,4 +1,2 @@
-__pycache__/
-*.pre-center
-*.bak-stt
-h
+*.o
+dwm
